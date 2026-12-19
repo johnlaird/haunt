@@ -1,8 +1,8 @@
 # HAUNT
 
 HAUNT is a text adventure by John E. Laird, written in OPS4 at Carnegie-Mellon
-from 1979 to 1982. It ran under MacLisp on DECsystem-10s, and was one of the
-largest production systems of its day, with 1,520 productions. You start at a
+from 1979 to 1982. It ran under MacLisp on DECsystem-10s, and was the
+largest production system of its day, with 1,520 productions. You start at a
 bus stop and look for treasure in a haunted mansion.
 
 ## Contents
@@ -20,8 +20,7 @@ There are two programs, each for Windows, Mac and Linux:
 
 - **haunt** is the game as it was, played in a terminal window.
 - **Haunt-map** is the same game in its own window, with a map above the
-  text that draws itself as you explore, the game clock and score, hints
-  (type `gammax`), and a ghost moose and a tolling bell at midnight.
+  text that draws itself as you explore, the game clock and score.
 
 | computer | programs |
 |---|---|
@@ -74,6 +73,6 @@ The details are in `rust/README.md`.
 
 ## Credits
 
-- **HAUNT:** Copyright (C) 1979, 1980, 1981, 1982 John E. Laird.
+- **HAUNT:** Copyright (C) 1979, 1980, 1981, 1982, 2026 John E. Laird.
 - **OPS4:** Charles L. Forgy, *OPS4 User's Manual*, CMU-CS-79-132 (1979).
 - **The 2026 Rust port and the 4.6.1 changes:** written by Claude, supervised by John E. Laird.
