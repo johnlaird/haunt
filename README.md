@@ -12,17 +12,35 @@ bus stop and look for treasure in a haunted mansion.
 | `tape/haunt.tap.gz` | TOPS-10 tape image (added 2017) |
 | `files/haunt.exe` | the PDP-10 executable extracted from the tape (added 2017) |
 | `rust/` | HAUNT 4.6.1: the original OPS4 rules running on a Rust port of Charles Forgy's OPS4 interpreter (2026) |
-| `rust/bin/windows/haunt.exe` | a ready-built Windows program |
+| `rust/bin/` | ready-built programs for Windows, macOS and Linux |
 
 ## Playing
 
-- **On Windows:** run `rust/bin/windows/haunt.exe` in a console window.
-- **Elsewhere:** build from `rust/` with Rust installed:
+HAUNT is played in a terminal window. Download the program for your computer:
+
+| computer | program |
+|---|---|
+| Windows | `rust/bin/windows/haunt.exe` |
+| Mac (Intel or Apple Silicon) | `rust/bin/macos/haunt` |
+| Linux, x86-64 | `rust/bin/linux-x86_64/haunt` |
+| Linux, ARM64 (e.g. Raspberry Pi 4/5) | `rust/bin/linux-arm64/haunt` |
+
+- **Windows:** run `haunt.exe` from a Command Prompt or PowerShell window.
+- **Mac and Linux:** a downloaded file loses its "executable" mark, so restore
+  it in Terminal first:
 
   ```
-  cd rust
-  cargo run --release
+  chmod +x haunt
+  ./haunt
   ```
+
+- **Mac security warning:** the Mac program is not notarized by Apple, so the
+  first run is blocked with a message about an unverified developer. Either:
+  - choose *Open Anyway* in System Settings, under Privacy & Security; or
+  - run `xattr -d com.apple.quarantine haunt` once in Terminal.
+
+To build it yourself, install Rust, then run `cargo run --release` in `rust/`.
+`rust/build-all.sh` makes all the programs in `rust/bin/` from Linux.
 
 At the start the game asks which mode to play:
 - **Original mode** is the 1982 game: you die twice and it is over.

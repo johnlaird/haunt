@@ -13,7 +13,9 @@ Version 4.6.1 adds a choice at the start between original mode and easy
 mode, fixes one bug in the 1982 rules, and names itself in the banner (see
 *4.6.1* below). `--1982` runs the 1982 game exactly as it was.
 
-On Windows: `haunt.exe`, from `cargo build --release --target x86_64-pc-windows-gnu`.
+Ready-built programs for Windows, macOS (universal: Intel and Apple Silicon)
+and Linux (x86-64 and ARM64, statically linked) are in `bin/`. `build-all.sh`
+rebuilds them all from Linux.
 
 Options:
 
@@ -216,6 +218,7 @@ OPS4's conflict resolution picks it alone.
 | `lisp/` | the original Haunt source files |
 | `recovery/` | the core-image decoder and Rete decompiler (Python), the decompiled production memory, and the initial working memory saved in the image |
 | `tests/` | transcript comparisons with the original |
+| `bin/`, `build-all.sh` | ready-built programs and the script that makes them |
 
 ## Sources
 
