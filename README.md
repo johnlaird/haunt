@@ -16,30 +16,37 @@ bus stop and look for treasure in a haunted mansion.
 
 ## Playing
 
-HAUNT is played in a terminal window. Download the program for your computer:
+There are two programs, each for Windows, Mac and Linux:
 
-| computer | program |
+- **haunt** is the game as it was, played in a terminal window.
+- **Haunt-map** is the same game in its own window, with a map above the
+  text that draws itself as you explore, the game clock and score, hints
+  (type `gammax`), and a ghost moose and a tolling bell at midnight.
+
+| computer | programs |
 |---|---|
-| Windows | `rust/bin/windows/haunt.exe` |
-| Mac (Intel or Apple Silicon) | `rust/bin/macos/haunt` |
-| Linux, x86-64 | `rust/bin/linux-x86_64/haunt` |
-| Linux, ARM64 (e.g. Raspberry Pi 4/5) | `rust/bin/linux-arm64/haunt` |
+| Windows | `rust/bin/windows/haunt.exe`, `rust/bin/windows/Haunt-map.exe` |
+| Mac (Intel or Apple Silicon) | `rust/bin/macos/haunt`, `rust/bin/macos/Haunt-map` |
+| Linux, x86-64 | `rust/bin/linux-x86_64/haunt`, `rust/bin/linux-x86_64/Haunt-map` |
+| Linux, ARM64 (e.g. Raspberry Pi 4/5) | `rust/bin/linux-arm64/haunt`, `rust/bin/linux-arm64/Haunt-map` |
 
-- **Windows:** run `haunt.exe` from a Command Prompt or PowerShell window.
+- **Windows:** run `haunt.exe` from a Command Prompt or PowerShell window;
+  double-click `Haunt-map.exe`.
 - **Mac and Linux:** a downloaded file loses its "executable" mark, so restore
   it in Terminal first:
 
   ```
-  chmod +x haunt
-  ./haunt
+  chmod +x haunt Haunt-map
+  ./haunt         # or ./Haunt-map
   ```
 
 - **Mac security warning:** the Mac program is not notarized by Apple, so the
   first run is blocked with a message about an unverified developer. Either:
   - choose *Open Anyway* in System Settings, under Privacy & Security; or
-  - run `xattr -d com.apple.quarantine haunt` once in Terminal.
+  - run `xattr -d com.apple.quarantine haunt Haunt-map` once in Terminal.
 
-To build it yourself, install Rust, then run `cargo run --release` in `rust/`.
+To build it yourself, install Rust, then run `cargo run --release` in `rust/`
+(`cargo run --release --features map --bin Haunt-map` for the map version).
 `rust/build-all.sh` makes all the programs in `rust/bin/` from Linux.
 
 At the start the game asks which mode to play:

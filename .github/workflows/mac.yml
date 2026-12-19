@@ -1,0 +1,35 @@
+# Builds the Mac Haunt-map (universal: Intel and Apple Silicon) on a Mac and
+# commits it to rust/bin/macos/. It runs when the Rust sources change, or by hand.
+name: Mac Haunt-map
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['rust/src/**', 'rust/lisp/**', 'rust/maps/**', 'rust/assets/**', 'rust/Cargo.*', '.github/workflows/mac.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: cargo test --release --features map
+      - run: |
+          for t in x86_64-apple-darwin aarch64-apple-darwin; do
+            MACOSX_DEPLOYMENT_TARGET=11.0 cargo build --release --features map --bin Haunt-map --target $t
+          done
+          mkdir -p bin/macos
+          lipo -create -output bin/macos/Haunt-map \
+            target/x86_64-apple-darwin/release/Haunt-map target/aarch64-apple-darwin/release/Haunt-map
+          strip -x bin/macos/Haunt-map
+          codesign --force --sign - bin/macos/Haunt-map
+          file bin/macos/Haunt-map
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add bin/macos/Haunt-map
+          git diff --cached --quiet || { git commit -m "Mac Haunt-map built by GitHub Actions"; git pull --rebase; git push; }

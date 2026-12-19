@@ -88,3 +88,22 @@ fn easy_mode_bus_without_tokens() {
     let orig = play(&["-s", "0"], &with_mode("bus_no_tokens.in", "original"));
     assert!(orig.contains("Your final score is"), "{}", orig);
 }
+
+/// haunt --map: the ground floor drawn from where the player has been, with
+/// the objects the game has described; the game text is unchanged.
+#[test]
+fn map_draws_explored_rooms() {
+    let input = "yes\noriginal\ngamma foyer\nw\ne\nn\n";
+    let out = play(&["-s", "0", "--map"], input);
+    assert!(out.contains("-- The house, ground floor --"), "{}", out);
+    assert!(out.contains("*Closet       *-[Foyer        ]"), "{}", out);
+    assert!(out.contains("[Closet       ]-*Foyer        *"), "{}", out);
+    assert!(out.contains("Closet: wetsuit"), "{}", out);
+    assert!(out.contains("Main hall: chair"), "{}", out);
+    assert!(!out.contains("Library  "), "{}", out);
+    let plain = play(&["-s", "0"], input);
+    let mut w = out.lines();
+    for line in plain.lines() {
+        assert!(w.any(|l| l == line), "missing with the map on: {:?}", line);
+    }
+}

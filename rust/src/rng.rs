@@ -7,6 +7,7 @@ use crate::rng_state;
 const MASK36: u64 = (1u64 << 36) - 1;
 const LRBLOCK: usize = 71;
 
+#[derive(Clone)]
 pub struct Random {
     rnows: usize,
     rback: usize,

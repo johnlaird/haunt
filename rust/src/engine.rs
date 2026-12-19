@@ -29,7 +29,7 @@ pub struct InstKey {
 }
 
 pub struct Engine {
-    pub prods: Vec<Production>,
+    pub prods: Rc<Vec<Production>>,
     pub wm: HashMap<WmeId, Wme>,
     /// WMPART*: element ids by first atom, newest first
     pub parts: HashMap<Value, Vec<WmeId>>,
@@ -56,9 +56,20 @@ pub struct Engine {
     last_genbind: i64,
     read_line: Vec<u8>,
     pub input: Box<dyn FnMut() -> Option<String>>,
+    /// Called with the current PLACE (e.g. "LAWN ISIDE 5 4") before each read.
+    pub place_hook: Option<Box<dyn FnMut(String)>>,
+    /// Called with the game clock ("22:04") and the score before each read.
+    pub status_hook: Option<Box<dyn FnMut(String, i64)>>,
+    /// The automatic map: it watches working memory before each read, and
+    /// draws itself in the console if `console` is set (haunt --map).
+    pub automap: Option<crate::automap::AutoMap>,
+    /// Called with the explored part of the current area before each read (Haunt-map).
+    pub map_hook: Option<Box<dyn FnMut(Option<crate::automap::MapView>)>>,
     pub trace: bool,
     pub tie_warnings: bool,
     pub exit_requested: bool,
+    /// stop main after this many firings (for probes)
+    cycle_limit: Option<i64>,
     // statistics kept by OPS4
     total_wm: i64,
     max_wm: i64,
@@ -93,7 +104,7 @@ impl Engine {
             }
         }
         Engine {
-            prods,
+            prods: Rc::new(prods),
             wm: HashMap::new(),
             parts: HashMap::new(),
             by_value: HashMap::new(),
@@ -118,9 +129,14 @@ impl Engine {
             last_genbind: 0,
             read_line: Vec::new(),
             input: Box::new(|| None),
+            place_hook: None,
+            status_hook: None,
+            automap: None,
+            map_hook: None,
             trace: false,
             tie_warnings: false,
             exit_requested: false,
+            cycle_limit: None,
             total_wm: 0,
             max_wm: 0,
             total_cs: 0,
@@ -374,6 +390,9 @@ impl Engine {
             self.fire(&inst);
             if self.exit_requested {
                 return Stop::Exit;
+            }
+            if self.cycle_limit.is_some_and(|l| self.cycle_count >= l) {
+                return Stop::Halt;
             }
         }
     }
@@ -641,15 +660,149 @@ impl Engine {
     // <READ>: Haunt's OPS-READ** and OPS4's OPS-READ*
 
     fn ops_read(&mut self) -> Vec<Value> {
+        self.draw_automap();
         self.out.terpri();
         self.read_line.clear();
         self.ops_read_star()
+    }
+
+    /// A copy of the game as it stands, with no input, no hooks and its
+    /// output thrown away: for trying a move without making it.
+    fn probe_copy(&self) -> Engine {
+        let mut out = Out::new();
+        out.capture = Some(Vec::new());
+        Engine {
+            prods: self.prods.clone(),
+            wm: self.wm.clone(),
+            parts: self.parts.clone(),
+            by_value: self.by_value.clone(),
+            next_id: self.next_id,
+            action_count: self.action_count,
+            cycle_count: 0,
+            conflict_set: self.conflict_set.clone(),
+            matches: self.matches.clone(),
+            index: self.index.clone(),
+            any_index: self.any_index.clone(),
+            add_list: self.add_list.clone(),
+            delete_list: self.delete_list.clone(),
+            reassert_list: self.reassert_list.clone(),
+            halt: false,
+            out,
+            rng: self.rng.clone(),
+            globals: self.globals.clone(),
+            var_memory: Vec::new(),
+            bindings: HashMap::new(),
+            rhs_vars: HashSet::new(),
+            segment: false,
+            last_genbind: self.last_genbind,
+            read_line: Vec::new(),
+            input: Box::new(|| None),
+            place_hook: None,
+            status_hook: None,
+            automap: None,
+            map_hook: None,
+            trace: false,
+            tie_warnings: false,
+            exit_requested: false,
+            cycle_limit: Some(400),
+            total_wm: 0,
+            max_wm: 0,
+            total_cs: 0,
+            max_cs: 0,
+        }
+    }
+
+    /// The directions (N S E W U D) that would take the player somewhere
+    /// else right now, found by trying each one on a copy of the game.  The
+    /// copy is called while the READ production is firing, after it has
+    /// deleted the clock; with no clock READ cannot fire again, so the copy
+    /// runs the move and its consequences and then stops.
+    pub fn open_directions(&self) -> Vec<char> {
+        let Some(here) = self.current_place() else { return Vec::new() };
+        let mut open = Vec::new();
+        for d in ['N', 'S', 'E', 'W', 'U', 'D'] {
+            let mut e = self.probe_copy();
+            e.assert(Value::list(vec![Value::sym("INPUT"), Value::sym(&d.to_string())]));
+            let _ = e.main();
+            if let Some(p) = e.current_place() {
+                if p != here && !e.wm.values().any(|w| is_death(&w.value)) {
+                    open.push(d);
+                }
+            }
+        }
+        open
+    }
+
+    fn draw_automap(&mut self) {
+        let text = String::from_utf8_lossy(&self.out.recent).into_owned();
+        self.out.recent.clear();
+        let Some(mut map) = self.automap.take() else { return };
+        let moved = map.observe(&self.wm, &text);
+        let console = map.console && moved;
+        if console || self.map_hook.is_some() {
+            let mut view = map.view();
+            if let Some(v) = view.as_mut() {
+                v.open = self.open_directions();
+                if console {
+                    if self.out.charpos > 0 {
+                        self.out.terpri();
+                    }
+                    for line in crate::automap::render_text(v).lines() {
+                        self.out.princ_str(line);
+                        self.out.terpri();
+                    }
+                }
+            }
+            if let Some(h) = self.map_hook.as_mut() {
+                h(view);
+            }
+        }
+        self.automap = Some(map);
+    }
+
+    /// The newest (PLACE ...) element in working memory, as upper-case text.
+    pub fn current_place(&self) -> Option<String> {
+        self.wm
+            .values()
+            .filter(|w| w.value.as_list().map_or(false, |l| !l.is_empty() && l[0].is_sym_named("PLACE")))
+            .max_by_key(|w| w.time)
+            .map(|w| {
+                let l = w.value.as_list().unwrap();
+                l[1..].iter().map(|v| format!("{:?}", v)).collect::<Vec<_>>().join(" ").to_uppercase()
+            })
+    }
+
+    /// All working-memory elements whose first atom is `first`, newest first, as text.
+    pub fn elements(&self, first: &str) -> Vec<String> {
+        let mut v: Vec<&Wme> = self
+            .wm
+            .values()
+            .filter(|w| w.value.as_list().map_or(false, |l| !l.is_empty() && l[0].is_sym_named(first)))
+            .collect();
+        v.sort_by_key(|w| -w.time);
+        v.iter()
+            .map(|w| w.value.as_list().unwrap()[1..].iter().map(|x| format!("{:?}", x)).collect::<Vec<_>>().join(" "))
+            .collect()
     }
 
     fn next_char(&mut self) -> Option<u8> {
         if self.read_line.is_empty() {
             self.out.princ_str("*");
             self.out.flush();
+            if self.status_hook.is_some() {
+                let time = self.elements("TIME").into_iter().find_map(|t| t.strip_prefix("IS ").map(|x| x.to_string())).unwrap_or_default();
+                let score = self.elements("SCORE").first().and_then(|x| x.parse().ok()).unwrap_or(0);
+                if let Some(h) = self.status_hook.as_mut() {
+                    h(time, score);
+                }
+            }
+            if self.place_hook.is_some() {
+                let p = self.current_place().unwrap_or_default();
+                if let Some(h) = self.place_hook.as_mut() {
+                    h(p);
+                }
+
+            }
             let line = (self.input)()?;
             let mut inl: Vec<u8> = Vec::new();
             for b in line.bytes() {
@@ -1108,4 +1261,9 @@ fn readlist(chars: &[u8]) -> Value {
         return Value::nil();
     }
     Value::sym(&s)
+}
+
+/// The atoms that mark a death in progress (DIE, ODIE, BDIE).
+fn is_death(v: &Value) -> bool {
+    v.is_sym_named("DIE") || v.is_sym_named("ODIE") || v.is_sym_named("BDIE")
 }

@@ -1,44 +1,8 @@
 //! HAUNT 4.6.1 by John E. Laird, running on a Rust port of Forgy's OPS4
-//! interpreter.  The productions are John's 1982 source files, embedded
-//! unchanged, plus the 4.6.1 rules in lisp/haunt461.mps.
+//! interpreter.  The game itself is in the library (src/lib.rs).
 
-mod compile;
-mod engine;
-mod printer;
-mod reader;
-mod rng;
-mod rng_state;
-mod value;
-
-use engine::{Engine, Stop};
+use haunt::engine::Stop;
 use std::io::BufRead;
-use value::{Sym, Value};
-
-const SOURCES: [(&str, &str); 4] = [
-    ("hauntp.mps", include_str!("../lisp/hauntp.mps")),
-    ("haunth.mps", include_str!("../lisp/haunth.mps")),
-    ("haunto.mps", include_str!("../lisp/haunto.mps")),
-    ("hauntb.mps", include_str!("../lisp/hauntb.mps")),
-];
-const TLIST: &str = include_str!("../lisp/tlist.lsp");
-/// New rules for 4.6.1 (original or easy mode), loaded after the 1982 files.
-const ADDITIONS: [(&str, &str); 1] = [("haunt461.mps", include_str!("../lisp/haunt461.mps"))];
-
-/// Changes to the 1982 source (bug fixes and the version banner), applied as text edits when the source is
-/// loaded (the files in lisp/ stay as John wrote them).  `--1982` skips them.
-const FIXES: [(&str, &str, &str, &str); 2] = [(
-    "hauntp.mps",
-    "Production #17: `& =Q` followed the <NOT>, so OPS4 compiled `&` and `=Q` \
-     as separate condition elements and the rule could never fire.  The \
-     binding belongs on the second INPUT element.",
-    " (INPUT =X =Y =N THEN ! =Z)\n (<not> (INPUT =X  then =N THEN ! =Z))\n  & =Q (TIME IS =W) -->",
-    " (INPUT =X =Y =N THEN ! =Z) & =Q\n (<not> (INPUT =X  then =N THEN ! =Z))\n  (TIME IS =W) -->",
-), (
-    "haunto.mps",
-    "Start-up banner names this version.",
-    "|This is HAUNT. Version 4.6|",
-    "|This is HAUNT. Version 4.6.1 [12//2026 - Ops4 (Rust)]|",
-)];
 
 fn usage() {
     println!(
@@ -50,63 +14,12 @@ fn usage() {
          \x20 --1982            run the 1982 game exactly: no bug fixes, no easy mode\n\
          \x20 --rules           list the productions and exit\n\
          \x20 --trace           report each production firing on stderr\n\
+         \x20 --solve           play by itself using the built-in solution (gammax)\n\
+         \x20 --map             draw a map of the area you are in at every new place\n\
+         \x20 --places          report the PLACE element on stderr before each command\n\
          \x20 --ties            warn on stderr when conflict resolution has to break a tie\n\
          \x20 -h, --help        this text"
     );
-}
-
-pub fn load_productions(fixes: bool) -> Vec<compile::Production> {
-    let ctx = compile::Ctx::new();
-    let mut prods = Vec::new();
-    let extra: &[(&str, &str)] = if fixes { &ADDITIONS } else { &[] };
-    for (file, text) in SOURCES.iter().chain(extra.iter()) {
-        let mut text = text.replace("\r\n", "\n");
-        if fixes {
-            for (f, _why, old, new) in FIXES.iter() {
-                if f == file {
-                    assert!(text.contains(old), "fix for {} no longer applies", f);
-                    text = text.replacen(old, new, 1);
-                }
-            }
-        }
-        for form in reader::read_all(&text) {
-            let items = match form.as_list() {
-                Some(l) if !l.is_empty() && l[0].is_sym_named("SYSTEM") => l[1..].to_vec(),
-                _ => continue,
-            };
-            let mut i = 0;
-            while i < items.len() {
-                let (name, matrix) = if items[i].is_atom() {
-                    i += 1;
-                    (items[i - 1].as_sym(), items.get(i).cloned())
-                } else {
-                    (None, Some(items[i].clone()))
-                };
-                i += 1;
-                let Some(matrix) = matrix else { break };
-                let serial = prods.len() + 1;
-                match compile::compile(&ctx, serial, name, &matrix) {
-                    Ok(p) => prods.push(p),
-                    Err(e) => eprintln!("{}: production {}: {}", file, serial, e),
-                }
-            }
-        }
-    }
-    prods
-}
-
-fn load_globals(eng: &mut Engine) {
-    for form in reader::read_all(TLIST) {
-        if let Some(l) = form.as_list() {
-            if l.len() == 3 && l[0].is_sym_named("SETQ") {
-                if let (Some(name), Some(q)) = (l[1].as_sym(), l[2].as_list()) {
-                    if q.len() == 2 && q[0].is_sym_named("QUOTE") {
-                        eng.globals.insert(name, q[1].clone());
-                    }
-                }
-            }
-        }
-    }
 }
 
 fn main() {
@@ -116,6 +29,9 @@ fn main() {
     let mut ties = false;
     let mut list_rules = false;
     let mut fixes = true;
+    let mut places = false;
+    let mut map = false;
+    let mut solve = false;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -131,6 +47,9 @@ fn main() {
             "--ties" => ties = true,
             "--rules" => list_rules = true,
             "--1982" => fixes = false,
+            "--places" => places = true,
+            "--map" => map = true,
+            "--solve" => solve = true,
             other => {
                 eprintln!("unknown option {}", other);
                 usage();
@@ -140,38 +59,55 @@ fn main() {
         i += 1;
     }
 
-    let prods = load_productions(fixes);
     if list_rules {
+        let prods = haunt::load_productions(fixes);
         for p in &prods {
             println!("#{} rating {} {:?}", p.serial, p.rating, p.source);
         }
         return;
     }
-    let mut eng = Engine::new(prods);
-    load_globals(&mut eng);
+    let mut eng = haunt::new_game(fixes, seconds);
+    if map {
+        let mut m = haunt::automap::AutoMap::new();
+        m.console = true;
+        eng.automap = Some(m);
+    }
     eng.trace = trace;
     eng.tie_warnings = ties;
-
-    // (BEGIN), first half: (START 'START) builds the world.  This ran
-    // before the original image was saved, so its output was never seen.
-    eng.out.capture = Some(Vec::new());
-    eng.start(vec![Value::sym("QUOTE"), Value::sym("START")], false);
-    eng.out.flush();
-    eng.out.capture = None;
-    eng.out.charpos = 0;
-
-    // (DO X (CADDR (STATUS DAYTIME)) (1- X) (< X 0.) (RANDOM))
-    let secs = seconds.unwrap_or_else(|| {
-        let t = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .unwrap_or(0);
-        t % 60
-    });
-    for _ in 0..=secs {
-        eng.rng.next_word();
+    if places {
+        eng.place_hook = Some(Box::new(|p: String| eprintln!("[place] {}", p)));
     }
 
+    if solve {
+        // play by itself, taking the gammax hint every turn (a test of the guide)
+        use std::cell::RefCell;
+        use std::rc::Rc;
+        let guide = Rc::new(RefCell::new(haunt::hint::Guide::new()));
+        let place = Rc::new(RefCell::new(String::new()));
+        let (g1, g2, p1, p2) = (guide.clone(), guide.clone(), place.clone(), place.clone());
+        eng.out.sink = Some(Box::new(move |b: &[u8]| {
+            let s = String::from_utf8_lossy(b);
+            print!("{}", s);
+            g1.borrow_mut().output(&s);
+        }));
+        eng.place_hook = Some(Box::new(move |p: String| *p1.borrow_mut() = p));
+        let mut turns = 0;
+        eng.input = Box::new(move || {
+            turns += 1;
+            if turns > 400 {
+                return None;
+            }
+            let pl = p2.borrow().clone();
+            let mut g = g2.borrow_mut();
+            let cmd = g.hint(&pl);
+            g.typed(&cmd, &pl);
+            println!("{}", cmd);
+            Some(cmd)
+        });
+        let _ = haunt::play(&mut eng);
+        eng.out.flush();
+        return;
+    }
     let stdin = std::io::stdin();
     eng.input = Box::new(move || {
         let mut line = String::new();
@@ -183,10 +119,9 @@ fn main() {
 
     // (CONTINUE 'XYZZY)
     let t0 = std::time::Instant::now();
-    let stop = eng.start(vec![Value::sym("QUOTE"), Value::sym("XYZZY")], true);
+    let stop = haunt::play(&mut eng);
     if let Stop::NoProduction | Stop::Halt = stop {
         eng.print_times(t0.elapsed().as_secs_f64());
     }
     eng.out.flush();
-    let _ = Sym::intern("");
 }

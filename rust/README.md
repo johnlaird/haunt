@@ -14,14 +14,17 @@ mode, fixes one bug in the 1982 rules, and names itself in the banner (see
 *4.6.1* below). `--1982` runs the 1982 game exactly as it was.
 
 Ready-built programs for Windows, macOS (universal: Intel and Apple Silicon)
-and Linux (x86-64 and ARM64, statically linked) are in `bin/`. `build-all.sh`
-rebuilds them all from Linux.
+and Linux (x86-64 and ARM64) are in `bin/`: `haunt`, the console game, and
+`Haunt-map`, the game in a window with a map (see *Haunt-map* below).
+`build-all.sh` rebuilds them from Linux, except the Mac `Haunt-map`, which
+GitHub builds on a Mac (`.github/workflows/mac.yml`).
 
 Options:
 
 | option | effect |
 |---|---|
 | `-s N`, `--seconds N` | seed the random numbers as if started N seconds past the minute (the default is the current second, as the original did) |
+| `--map` | draw a text map of the area you are in at every new place (see *Haunt-map*) |
 | `--1982` | run the 1982 game exactly: no bug fix, no easy mode |
 | `--trace` | report each production firing on stderr |
 | `--ties` | warn on stderr when conflict resolution has to break a tie |
@@ -217,6 +220,10 @@ OPS4's conflict resolution picks it alone.
 | `src/reader.rs`, `src/printer.rs`, `src/value.rs` | MacLisp reader, PRINC/PRIN1, data |
 | `lisp/` | the original Haunt source files |
 | `recovery/` | the core-image decoder and Rete decompiler (Python), the decompiled production memory, and the initial working memory saved in the image |
+| `src/lib.rs`, `src/main.rs` | the game as a library, and the console program |
+| `src/automap.rs`, `maps/`, `tools/` | the map: run-time code, the offline table, and the script that makes it |
+| `src/hint.rs`, `src/solution.rs` | gammax hints |
+| `src/bin/haunt_map.rs`, `assets/`, `paint/mapback/` | the Haunt-map window, its fonts and pictures, and the composition of the house painting |
 | `tests/` | transcript comparisons with the original |
 | `bin/`, `build-all.sh` | ready-built programs and the script that makes them |
 
@@ -229,3 +236,76 @@ OPS4's conflict resolution picks it alone.
 - **HAUNT.EXE and the PDP-10 emulator** used as the reference: the
   gschmidl/interactive-fiction repository on GitHub, under
   `PDP-10 games/Haunt (PDP-10, TOPS-10, OPS4)`.
+
+## Haunt-map
+
+`Haunt-map` is a second version, separate from the console game: the same
+game in a window, with a map above the text that draws itself as you
+explore. The game clock and score are at the top right and your commands are
+in red. Typing **gammax** turns on hints: a box at the bottom right says what
+to do next, from a verified solution (`src/hint.rs`, `src/solution.rs`). At
+midnight a ghost moose charges through the map.
+
+* **Areas.** Every place belongs to one of 18 submaps: outside the wall, the
+  grounds inside the wall (with the house and the garage), the three floors
+  of the house, the cellar, the wine racks, three levels of air ducts, the
+  hot springs, the bathysphere, and the ocean at the surface and at each of
+  its five depths.  Only the area you are in is drawn, with its name at the
+  bottom left.
+* **What you have explored.** A room appears once you have been in it; a
+  path joins two neighbouring rooms once you have walked between them.  The
+  room you are in glows.  A room you left by going up is marked ↑, down ↓,
+  both ↕, and by any other way out of the area (a door to the grounds, a duct
+  that twists to another level) +.  Teleports, deaths and revivals move you
+  without drawing a path.
+* **Ways out.** Arrows point out of your room in each direction you could
+  go right now, and triangles marked *up* and *down* show the ways up and down.
+  They are found by trying each move (n, s, e, w, u, d) on a copy of the game
+  before you type (`Engine::open_directions`), so closed doors, walls and the
+  house itself count; a move that would kill you is not shown.
+* **Background.** Behind the map is an original painting of the house
+  (`assets/img/MapBack.webp`, composed by `paint/mapback/compose.py` and
+  painted in watercolour), dimmed so the map
+  reads.  Every two minutes a ghost drifts into an upper window of the right
+  wing, lingers, now and then blinks, and drifts away.
+* **The midnight bell.** At midnight a deep bell tolls twelve times (a church
+  bell's partials over a 98 Hz fundamental, synthesised in memory; on Windows it
+  is played with the system sound API, on a Mac with `afplay`, and on Linux
+  with `pw-play`, `paplay` or `aplay`, whichever is installed), and the ghost moose charges on the twelfth
+  stroke.
+* **Objects.** Each room shows the objects the game has described there, as
+  long as they were still there when you last looked.  An object counts as
+  described when the game has printed its name, or the line the 1982 rules
+  print when it lies in your room (*There is a work of ugly modern art on the
+  ground.* shows the painting).  On the lawn, wine racks, ducts and ocean,
+  which are grids of small squares, a square with objects shows a letter, and
+  the letters are listed at the top left.
+
+How it is made:
+
+* **Offline.** `tools/automap.py` reads the 1982 rules and writes
+  `maps/automap.tsv`, giving every place (575 of them) an area and a cell.
+  The named rooms are placed by hand in the script; the lawn, wine racks,
+  ocean, beach and ducts are generated (the ducts from the moves in the
+  rules).  The script checks the 184 moves it finds between named places in
+  the rules, and fails if an n/s/e/w move between two places of one area
+  doesn't go to the next cell in that direction.  It also collects, for each
+  object, the lines the rules print when it is lying where you are.
+* **At run time.** `src/automap.rs` is called each time the game is about to
+  read a command.  It reads working memory (the newest `PLACE`, the newest
+  `WENT`, the `IN` elements) and what was printed since the last command, and
+  gives the window the explored part of the current area through
+  `Engine::map_hook`.  It never changes working memory, so the game plays
+  the same with the map as without it.
+* The console game can draw the same map as text with `haunt --map`; without
+  the option it is unchanged.  `tests/golden.rs` checks that `--map` draws the
+  rooms visited and their objects and leaves the game text as it was.
+
+Build:
+
+    cargo build --release --features map --bin Haunt-map
+
+On Linux the window needs the usual desktop libraries (X11 or Wayland,
+OpenGL and libxkbcommon), which any desktop already has. The Mac build has
+to be linked on a Mac, so `.github/workflows/mac.yml` builds it on GitHub's
+Mac machines and commits it to `bin/macos/`.

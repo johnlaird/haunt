@@ -12,16 +12,22 @@ pub struct Out {
     buf: Vec<u8>,
     /// Captured output (for tests); when None, output goes to stdout.
     pub capture: Option<Vec<u8>>,
+    /// Where output goes instead of stdout (the Haunt-map window).
+    pub sink: Option<Box<dyn FnMut(&[u8])>>,
+    /// Everything printed since the automatic map last looked.
+    pub recent: Vec<u8>,
 }
 
 impl Out {
     pub fn new() -> Out {
-        Out { charpos: 0, linel: 0, buf: Vec::new(), capture: None }
+        Out { charpos: 0, linel: 0, buf: Vec::new(), capture: None, sink: None, recent: Vec::new() }
     }
 
     pub fn flush(&mut self) {
         if let Some(c) = &mut self.capture {
             c.extend_from_slice(&self.buf);
+        } else if let Some(s) = self.sink.as_mut() {
+            s(&self.buf);
         } else {
             let so = std::io::stdout();
             let mut so = so.lock();
@@ -33,6 +39,7 @@ impl Out {
 
     fn raw(&mut self, b: u8) {
         self.buf.push(b);
+        self.recent.push(b);
     }
 
     pub fn terpri(&mut self) {
