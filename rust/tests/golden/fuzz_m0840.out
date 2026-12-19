@@ -1,0 +1,657 @@
+
+ This is HAUNT. Version 4.6
+ See NEWS for news.
+ Have you played before?[yes]
+*
+  
+ Welcome novice.  You are playing on one of the world's largest production
+ systems.  The purpose of this game is to find
+ treasure in a haunted house and then escape from the house.
+  
+ The program will give descriptions of locations and accept
+ commands to perform actions.
+ Give it directives on what to do with simple 1-5 word commands
+ Its knowledge of English is limited but imaginative.
+ The directions are north, south, east, west,
+ up and down.  Directions can be one letter (n,s,e,w,u,d).
+ Forward, back, left and right also work.
+ To string commands together use 'then'. (eg. west then s)
+ It will describe things to you, and a phrase enclosed in '   ' 
+ is something it hears.
+  
+ Special commands: INVEN tells you what you hold.
+                   SCORE gives your current score. 
+                   STOP ends the adventure.  
+                   LOOK describes your current position.
+                   NEWS describes new features.
+  
+ *******************************************************************
+ You get 15 points for finding a treasure and 5 points for
+ getting it to the lawn outside the house.  You get an extra
+ bonus of 20 points for getting your body off the estate.
+ The maximum number of points is 440
+ Good luck, you'll need it.  Ask for help if you want.
+ *******************************************************************
+ Copyright (C) 1979, 1980, 1981, 1982 John Laird
+ *******************************************************************
+  
+ On with the adventure!!!
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+ Along time ago, a young couple was picnicing near the woods
+ on the outskirts of town.  They were celebrating the birth
+ of their first child.  Unfortunately, a crazed moose inhabited that
+ area and attacked them.   The child and husband were
+ unharmed, but the wife was gored to death by the moose.
+  
+ After the funeral, the man bought the land where the incident occurred
+ and constructed a large mansion: CHEZ MOOSE.  He filled it with
+ the treasures of his family and claimed that his wife's
+ soul was still in the area.  He vowed to remain in the
+ mansion until he had returned her soul to human flesh.
+ He tried to bridge the gap between life and death to reclaim her.
+ Some say he was insane with grief, but others claimed that the madness was
+ in his blood, and his wife's death brought it to the surface.
+ After he entered the house, he never returned, and was declared dead 
+ seven years later.  Several people have entered the mansion
+ looking for him but none of them have ever returned.
+ There were rumors that he and his wife now haunt the house.
+  
+ That would be the end of the story except that the house
+ still stands and is filled with priceless treasures.
+ The house and all its contents are willed to his only descendant.
+ Oh yes, I forgot to tell you, the day the mother was killed,
+ the child was stolen by Gypsies.
+ The Will claims that only the descendant will know
+ how to avoid going crazy and committing suicide
+ while spending a night in the mansion.
+ An obscure hereditary disease, Orkhisnoires sakioannes,
+ is supposed to play some part in this.
+  
+ So if your heritage is in doubt, you may be the descendant that
+ can claim the treasure in the mansion.
+ Many people, claiming to be descendants have died trying...
+  or at least never returned.
+  
+ The terms of the Will say you get to keep any treasure
+ you get to the lawn, but of course you must also get off the premises alive.
+ Because the house is haunted it must be destroyed, and nobody
+ would be crazy enough to try and recover the rest of the treasure.
+ If you do get out, the government has agreed to
+ buy the land and destroy the house.
+  
+ If you are insane enough to try, your adventure starts at a bus stop.
+ Remember, type STOP to end the adventure.
+  
+ We are at an intersection of two streets going n-s and e-w.
+ There is a bus stop here.
+ To the west a bus is pulling away from the next bus stop.
+  
+*
+ Yawn!
+ A bus has stopped in front of us.
+  
+*
+ Yawn!
+  
+*
+ As you find your seat, you notice the bus is empty.
+ There isn't even a driver.  But before you can change your mind,
+ the bus starts up and drives away from the intersection.
+ Va Vooooom!
+ Looking out the window you see many intersections flash by.
+  
+ After a while the intersections get farther apart.
+ The bus is now in the outskirts of town.
+ The bus comes up to an old mansion with a high gate surrounding it and stops.
+ A voice comes over the speaker: 'ALL OUT, END OF THE LINE.'
+ You are in a bus .
+  
+*
+ The bus drives off as you get off.
+ To the north is a gate in a wall.
+ Further north a huge mansion looms.
+  
+ Lights from inside illuminate the surrounding estate.
+ The gate is inoperable, and you won't be able to open it.
+ To the north is the wall that surrounds CHEZ MOOSE.
+ To the south is a road.
+  
+*
+ To the north is the wall that surrounds CHEZ MOOSE.
+ To the south is a road.
+  
+*
+ To the north is the wall that surrounds CHEZ MOOSE.
+ To the south is a road.
+  
+*
+ This is the se corner of the wall. You can go n, s, e or w.
+ To the north is the wall that surrounds CHEZ MOOSE.
+ To the south is a road.
+  
+*
+ To the east is a dark forest, and to the west is a high wall.
+  
+*
+ To the east is a dark forest, and to the west is a high wall.
+  
+*
+ To the east is a dark forest, and to the west is a high wall.
+ There is a gate in the wall that spans the
+ driveway that leads into the inner grounds of the mansion.
+ By the left hand side of the gate is a 'Jack-in-the-box'
+  speaker with a button.
+  
+*
+ 'ZZZZZZZ CracKLe ZZZZZZZZZ'
+  
+*
+ 'ZZZZZZZZ, snort snort ZZZZZZZ'
+  
+*
+ 'Meep, ZZzz, Go AWAY!!  Leave me alone!, ZZZT'
+  
+*
+ 'Alright, alright.  Stop pressing that damn buzzer!'
+ 'There is a microphone there so I can hear anything you say.'
+ 'How did you get here, on that stupid bus?'
+*
+ 'I thought so. Mumble. I suppose you think you can survive
+ in Chez Moose for a night without going crazy and find mucho treasure?'
+*
+ 'So I guess you want to come in the gate, don't you?'
+*
+ 'In order for you to enter you must first answer three questions!'
+ 'First, what is your name?'
+*
+ 'Second, which sex (male, female, ...) interests you sexually'
+*
+ 'Your mother would faint if she knew that.'
+ 'What was the first production system with more than 1500 productions?'
+*
+ Correct!!
+ The gate opens.  You rush in and then it closes behind you.
+ Out of the speaker you hear, 'Now you are in, but will you ever get out?'
+ You are on the driveway.  The gate to the outside
+ is to the east, but is locked electronically.
+  
+ 'I'll take that gold token you've got there.'
+ 'CHOMP!  Yep these old teeth left a mark in it.'
+ 'Maybe next time you'll be smart enough to test it yourself.'
+  
+ To the east is a wall.
+  
+*
+ To the east is a wall.
+  
+*
+ You're on the lawn of the mansion.
+  
+*
+ You are at the se corner of the house.
+  
+*
+ You are outside a large door in the front of an old mansion.
+ Muffled sounds can be heard inside.
+  
+*
+ 'Knock! Knock!'
+ The door creaks open.
+ A voice from within says: 'Welcome, none lover.'
+  
+*
+ You are inside the house in the inner foyer.
+ There is a walk-in closet to the west, an entrance to a hall to the north.
+ You feel a chill run down your spine, and you doubt your own sanity.
+  
+ A booming voice proclaims:
+ 'YOU WON'T GET OUT BY A DOOR.'
+ '... at least alive!'
+  
+ The house is very damp and musty.
+ There is a bowl of candy on the ground.
+ Some noise is coming from the hall.
+  
+*
+ You don't have the rope.
+  
+*
+ You can't burn seaweed without matches.
+  
+*
+ Score = 0
+  
+*
+ Ain't no way you gonna go that way.
+  
+*
+ The monster is not here.
+  
+*
+ La dee da.
+  
+*
+ I don't know how to enter sand .
+  
+*
+ You don't have the rope.
+  
+*
+ I don't know how to get rope
+  
+*
+ You are in the main hall.
+ The foyer is south.
+ The hall extends west and darkens.
+ A large room is to the east.
+ There is an old style chair on the ground.
+ Weird noises are coming from above.
+ There are stairs that lead up.
+ The sound is coming from above you.
+ You are on the landing of the stair case.
+ Stairs go up and down.
+  
+ The stairs are squeeky! They seem about to collapse.
+  
+*
+ Try something different.
+  
+*
+ You don't have pres
+  
+*
+ Try something else.
+  
+*
+ That's easy for you to say.
+  
+*
+ Try something else.
+  
+*
+ There is nothing that is closed.
+  
+*
+ Homer is harder than you are.
+  
+*
+ Try another direction.
+  
+*
+ Try something else.
+  
+*
+ I don't know how to get wine
+  
+*
+ SMACK!
+  
+*
+ Yo no comprendo.
+  
+*
+ Ah CHOOOO!  There is alot of dust around here.
+  
+*
+ Whoooooosh!
+  
+*
+ Not that way, you don't.
+  
+*
+ Score = 0
+  
+*
+ That direction is blocked.
+  
+*
+ Surprize!  The wall is flat and cold.
+  
+*
+ The marijuana is not here.
+  
+*
+ ' !!!!'
+ I don't think anybody is listening.
+  
+*
+ You are in main hall .
+ There is an old style chair on the ground.
+ Weird noises are coming from above.
+ There are stairs that lead up.
+  
+*
+ SQUEEK!  These stairs are delicate!
+ You are in stairs .
+ The sound is coming from above you.
+  
+*
+ You already have watch
+  
+*
+ No way buster.
+ Come on, lets do something.
+  
+*
+ You are in main hall .
+ There is an old style chair on the ground.
+ Weird noises are coming from above.
+ There are stairs that lead up.
+  
+*
+ That's a bit over my head.
+  
+*
+ SQUEEK!  These stairs are delicate!
+ You are in stairs .
+ The sound is coming from above you.
+  
+*
+ Watch where you're going!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ A moose comes running out of a wall at full speed straight at you!!!
+ He is right on top of you!!! He runs right through you and disappears.
+  
+*
+ Try another direction.
+  
+*
+ There is nothing that is closed.
+  
+*
+ Try another direction.
+  
+*
+ Not that way, you don't.
+  
+*
+ I don't see anything closed.
+  
+*
+ Score = 0
+  
+*
+ Try something different.
+  
+*
+ You are in main hall .
+ There is an old style chair on the ground.
+ Weird noises are coming from above.
+ There are stairs that lead up.
+  
+*
+ SQUEEK!  These stairs are delicate!
+ You are in stairs .
+ The sound is coming from above you.
+  
+*
+ The stool is not here.
+  
+*
+ You are at the upper hall. You can see down the
+ first steps of some stairs. A circular staircase
+ continues up.
+  
+ There is a dark room to the south,
+ a hall to the west, a stone wall to the east,
+ and another room to the north.
+ You hear clanking and screams coming from the hall.
+  
+*
+ The wire goes behind a brick in the stone wall.
+  
+*
+ La dee da.
+  
+*
+ I see no bell here.
+  
+*
+ First we should get it.
+  
+*
+ The adventure has frighten you so much that your
+ urethra won't relax
+ and you are unable to even expel a drop.
+  
+*
+ SQUEEK!  These stairs are delicate!
+ You are in stairs .
+ The sound is coming from above you.
+  
+*
+ Ah CHOOOO!  There is alot of dust around here.
+  
+*
+ You are in main hall .
+ There is an old style chair on the ground.
+ Weird noises are coming from above.
+ There are stairs that lead up.
+  
+*
+ Ich verstehe nicht.
+  
+*
+ The marijuana is not here.
+  
+*
+ You are in the library. All the walls are lined with books.
+ There is a bust of Homer within reach.
+ You are in the library. All the walls are lined with books.
+ There is a bust of Homer within reach.
+  
+*
+ There is nothing to go up on.
+  
+*
+ I don't know how to get rope
+  
+*
+ I don't know how to enter .
+  
+*
+ I don't know how to enter west .
+  
+*
+ There is nothing to go up on.
+  
+*
+ There is nothing to go up on.
+  
+*
+ There is nothing to go up on.
+  
+*
+ I don't know how to get unicorn
+  
+*
+ Ain't no way you gonna go that way.
+  
+*
+ The marijuana is not here.
+  
+*
+ Was that in Greek?
+  
+*
+ There is nothing to go up on.
+  
+*
+ Watch where you're going!
+  
+*
+ Watch where you're going!
+  
+*
+ You can't go down from here.
+  
+*
+ There is nothing to go up on.
+  
+*
+ The mattress is not here.
+  
+ You're starting to sweat, I think this PLACE is getting to you.
+  
+*
+ Stop mumbling.
+  
+*
+ Yo no comprendo.
+  
+*
+ A famous graduate of CMU CSD
+  
+*
+ There is nothing to go up on.
+  
+*
+ That would be pretty kinky.
+  
+*
+ That does not compute.
+  
+*
+ Stop mumbling.
+  
+*
+ You are in the library. All the walls are lined with books.
+ There is a bust of Homer within reach.
+  
+*
+ Try another direction.
+  
+*
+ Isn't life a pisser?
+  
+*
+ The time is 01:42
+  
+*
+ Nothing happens.
+  
+*
+ That direction is blocked.
+  
+*
+ Ouch! The football kicks back.
+  
+*
+ Try something different.
+  
+*
+ You have the following:
+ watch
+  
+*
+ With what? Your bare hands?
+  
+*
+ Try another direction.
+  
+*
+ Try something else.
+  
+*
+ Ain't no way you gonna go that way.
+  
+*
+  
+*
+ There is nothing to go up on.
+  
+*
+ Ich verstehe nicht.
+  
+*
+ Try another direction.
+  
+*
+ I don't know how to enter bed .
+  
+*
+ You have the following:
+ watch
+  
+*
+ Stop mumbling.
+  
+*
+ I don't know how to enter .
+  
+*
+ Up you go, down you come.
+  
+*
+ You have the following:
+ watch
+  
+*
+ Try something different.
+  
+*
+ I don't know how to enter .
+  
+*
+ The time is 02:26
+  
+*
+ A famous graduate of CMU CSD
+  
+*
+ La dee da.
+  
+*
+ I don't understand that.
+  
+*
+ The chair is not here.
+  
+*
+ That direction is blocked.
+  
+*
+ Not that way, you don't.
+  
+*
+ The watch is sealed shut.
+  
+*
+ There is nothing to go up on.
+  
+*
+ Try another direction.
+  
+*
+ The time is 02:46
+  
+*
+ That direction is blocked.
+  
+*
+ I don't know how to enter hall .
+  
+*
+ La dee da.
+  
+*

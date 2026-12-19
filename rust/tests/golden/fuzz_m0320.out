@@ -1,0 +1,708 @@
+
+ This is HAUNT. Version 4.6
+ See NEWS for news.
+ Have you played before?[yes]
+*
+  
+ Welcome novice.  You are playing on one of the world's largest production
+ systems.  The purpose of this game is to find
+ treasure in a haunted house and then escape from the house.
+  
+ The program will give descriptions of locations and accept
+ commands to perform actions.
+ Give it directives on what to do with simple 1-5 word commands
+ Its knowledge of English is limited but imaginative.
+ The directions are north, south, east, west,
+ up and down.  Directions can be one letter (n,s,e,w,u,d).
+ Forward, back, left and right also work.
+ To string commands together use 'then'. (eg. west then s)
+ It will describe things to you, and a phrase enclosed in '   ' 
+ is something it hears.
+  
+ Special commands: INVEN tells you what you hold.
+                   SCORE gives your current score. 
+                   STOP ends the adventure.  
+                   LOOK describes your current position.
+                   NEWS describes new features.
+  
+ *******************************************************************
+ You get 15 points for finding a treasure and 5 points for
+ getting it to the lawn outside the house.  You get an extra
+ bonus of 20 points for getting your body off the estate.
+ The maximum number of points is 440
+ Good luck, you'll need it.  Ask for help if you want.
+ *******************************************************************
+ Copyright (C) 1979, 1980, 1981, 1982 John Laird
+ *******************************************************************
+  
+ On with the adventure!!!
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+ Along time ago, a young couple was picnicing near the woods
+ on the outskirts of town.  They were celebrating the birth
+ of their first child.  Unfortunately, a crazed moose inhabited that
+ area and attacked them.   The child and husband were
+ unharmed, but the wife was gored to death by the moose.
+  
+ After the funeral, the man bought the land where the incident occurred
+ and constructed a large mansion: CHEZ MOOSE.  He filled it with
+ the treasures of his family and claimed that his wife's
+ soul was still in the area.  He vowed to remain in the
+ mansion until he had returned her soul to human flesh.
+ He tried to bridge the gap between life and death to reclaim her.
+ Some say he was insane with grief, but others claimed that the madness was
+ in his blood, and his wife's death brought it to the surface.
+ After he entered the house, he never returned, and was declared dead 
+ seven years later.  Several people have entered the mansion
+ looking for him but none of them have ever returned.
+ There were rumors that he and his wife now haunt the house.
+  
+ That would be the end of the story except that the house
+ still stands and is filled with priceless treasures.
+ The house and all its contents are willed to his only descendant.
+ Oh yes, I forgot to tell you, the day the mother was killed,
+ the child was stolen by Gypsies.
+ The Will claims that only the descendant will know
+ how to avoid going crazy and committing suicide
+ while spending a night in the mansion.
+ An obscure hereditary disease, Orkhisnoires sakioannes,
+ is supposed to play some part in this.
+  
+ So if your heritage is in doubt, you may be the descendant that
+ can claim the treasure in the mansion.
+ Many people, claiming to be descendants have died trying...
+  or at least never returned.
+  
+ The terms of the Will say you get to keep any treasure
+ you get to the lawn, but of course you must also get off the premises alive.
+ Because the house is haunted it must be destroyed, and nobody
+ would be crazy enough to try and recover the rest of the treasure.
+ If you do get out, the government has agreed to
+ buy the land and destroy the house.
+  
+ If you are insane enough to try, your adventure starts at a bus stop.
+ Remember, type STOP to end the adventure.
+  
+ We are at an intersection of two streets going n-s and e-w.
+ There is a bus stop here.
+ To the west a bus is pulling away from the next bus stop.
+  
+*
+ Yawn!
+ A bus has stopped in front of us.
+  
+*
+ We are at an intersection of two streets going n-s and e-w.
+ There is a bus stop here.
+ To the west a bus is pulling away from the next bus stop.
+ A bus has stopped in front of us.
+  
+*
+  
+*
+ I don't know how to get up
+  
+*
+ I don't know how to enter .
+  
+*
+ That's a bit over my head.
+  
+*
+ You can't go down from here.
+  
+*
+ La dee da.
+  
+*
+ You can't go down from here.
+  
+*
+ There is nothing to go up on.
+  
+*
+ That does not compute.
+  
+*
+ Try another direction.
+  
+*
+ Try something else.
+  
+*
+ Watch where you're going!
+  
+*
+ You don't have serpent
+  
+*
+ Try another direction.
+  
+*
+ The monster is not here.
+  
+*
+ You have the following:
+ tokens
+ watch
+  
+*
+ Up you go, down you come.
+  
+*
+ That's easy for you to say.
+ Speak up!
+  
+*
+ The marijuana is not here.
+  
+*
+ Your greeting is met with silence.
+  
+*
+ Score = 0
+  
+*
+ I see no football here.
+  
+*
+ I don't know how to enter .
+  
+*
+ The chest is not here.
+  
+*
+ I don't know how to sit on it.
+  
+*
+ Let's wait until we are on a bed.
+  
+*
+ The truck is a little heavy to get.
+  
+*
+ Try something else.
+  
+*
+ Yo no comprendo.
+  
+*
+ Hey, I don't know.
+ Send mail to Laird@cmua if you have questions.
+  
+*
+ You have the following:
+ tokens
+ watch
+  
+*
+ That does not compute.
+  
+*
+ That direction is blocked.
+  
+*
+ Score = 0
+  
+*
+ Not that way, you don't.
+  
+*
+ You have the following:
+ tokens
+ watch
+  
+*
+ I don't grok that.
+  
+*
+ Try another direction.
+  
+*
+ I don't know how to get mirror
+  
+*
+ Watch where you're going!
+  
+*
+ Try another direction.
+ Not that way, you don't.
+  
+*
+ That does not compute.
+  
+*
+ That does not compute.
+  
+*
+ You can't go down from here.
+  
+*
+ Try something different.
+  
+*
+ If there is a secret panel near-by, this is not the way to open it.
+  
+*
+ That is not part of a balanced diet.
+  
+*
+ Cute, but lets get on with the show.
+  
+*
+ La dee da.
+ That direction is blocked.
+  
+*
+ Ain't no way you gonna go that way.
+ Watch where you're going!
+  
+*
+ Watch where you're going!
+  
+*
+ Try something different.
+  
+*
+ With what? Your bare hands?
+  
+*
+ The bottle is not here.
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ BONG!
+ A moose comes running out of a wall at full speed straight at you!!!
+ He is right on top of you!!! He runs right through you and disappears.
+  
+*
+  
+*
+ Thud, thud.
+  
+*
+ The watch is shock resistent too.  It still works.
+  
+*
+ Stop mumbling.
+  
+*
+ Watch where you're going!
+  
+*
+ I don't know how to enter .
+  
+*
+ You can't go down from here.
+  
+*
+ There is nothing to go up on.
+  
+*
+ I don't know how to enter .
+  
+*
+ There are tokens here.
+ There's a watch here, it even has a luminous dial.
+ All dropped.
+  
+*
+ That does not compute.
+  
+*
+ Try another direction.
+  
+*
+ A famous graduate of CMU CSD
+  
+*
+ Try another direction.
+  
+*
+ That direction is blocked.
+  
+*
+ Not that way, you don't.
+  
+*
+ The watch is electric!
+  
+*
+ A famous graduate of CMU CSD
+  
+*
+ Try another direction.
+ Try another direction.
+  
+*
+ I don't know how to enter .
+  
+*
+ I don't know how to enter hall .
+  
+*
+ No way buster.
+  
+*
+ Isn't life a pisser?
+  
+*
+ Ich verstehe nicht.
+  
+*
+ You just got watch .
+ You just got tokens .
+ OK, all done.
+  
+*
+ Try something different.
+  
+*
+ Isn't life a pisser?
+  
+*
+ The tokens disolve in your mouth.
+ Your mind fills with a question you MUST answer.
+ 'What is your name?'
+*
+ 'Second, which sex (male, female, ...) interests you sexually'
+*
+ 'Your mother would faint if she knew that.'
+ 'POOF!'
+ You are on the driveway.  The gate to the outside
+ is to the east, but is locked electronically.
+ To the east is a wall.
+  
+*
+ To the east is a wall.
+  
+*
+ I don't understand that.
+  
+*
+ I don't know how to enter .
+  
+*
+ I don't know how to enter .
+  
+*
+ I don't know how to enter .
+  
+*
+ La dee da.
+  
+*
+ I don't know how to enter .
+  
+*
+ The watch is shock resistent too.  It still works.
+  
+*
+ La dee da.
+  
+*
+ To the east is a wall.
+ There is nothing to go up on.
+  
+*
+ The ground is too hard to dig here.
+  
+*
+ To the east is a wall.
+  
+*
+ Yo no comprendo.
+  
+*
+ You're on the lawn of the mansion.
+  
+*
+ You're on the lawn of the mansion.
+ You're on the lawn of the mansion.
+  
+*
+ There is nothing to go up on.
+  
+*
+ You already have watch
+  
+*
+ The watch is electric!
+  
+*
+ That would be pretty kinky.
+  
+*
+ To the east is a wall.
+  
+*
+ You are on the driveway.  The gate to the outside
+ is to the east, but is locked electronically.
+ To the east is a wall.
+  
+*
+ Huh?
+  
+*
+ I don't know how to enter .
+  
+*
+ You have the following:
+ watch
+  
+*
+ Up you go, down you come.
+  
+*
+ La dee da.
+  
+*
+ To the east is a wall.
+  
+*
+ Up you go, down you come.
+  
+*
+ The wall is in the way.
+  
+*
+ I don't know how to enter .
+  
+*
+ You are on the driveway.  The gate to the outside
+ is to the east, but is locked electronically.
+ To the east is a wall.
+  
+*
+ There is nothing to go up on.
+  
+*
+ You are on the driveway.  The gate to the outside
+ is to the east, but is locked electronically.
+ To the east is a wall.
+  
+*
+ You can't go down from here.
+  
+*
+ That does not compute.
+  
+*
+ Isn't life a pisser?
+  
+*
+ La dee da.
+  
+*
+ The gate is locked, and you can't open it.
+  
+*
+ I don't understand that.
+  
+*
+ There is a garage to the west.
+ To the east is a wall.
+  
+*
+ You aren't the HULK or Dwight Stones.
+  
+*
+ Stop mumbling.
+  
+*
+ What, without an accompanying orchestra?
+  
+*
+ The garage is in the way.
+  
+*
+ Up you go, down you come.
+  
+*
+ I don't know how to get up
+  
+*
+ I don't know how to get up
+  
+*
+ I don't know how to get up
+  
+*
+ The wire SNAPS!
+ 'Silence!'
+  
+*
+ To the east is a wall.
+  
+*
+ There is a fresh grave here.
+ To the east is a wall.
+ You're on the inside of the north border of a wall.
+  
+*
+ La dee da.
+  
+*
+ Up you go, down you come.
+  
+*
+ I don't have the stomach for that.
+  
+*
+ You have the following:
+ watch
+  
+*
+ Version 4.6, 6-21-82
+ As always, a few more bugs have been fixed.
+ Send gripes to John.Laird@CMUA.
+ Or John Laird, Computer Science Department, Carnegie-Mellon University
+ 	Pittsburgh, Pa. 15213
+ The max score is 440.
+ Copyright (C) 1979,1980,1981,1982 John E. Laird
+  
+*
+ A famous graduate of CMU CSD
+  
+*
+ Version 4.6, 6-21-82
+ As always, a few more bugs have been fixed.
+ Send gripes to John.Laird@CMUA.
+ Or John Laird, Computer Science Department, Carnegie-Mellon University
+ 	Pittsburgh, Pa. 15213
+ The max score is 440.
+ Copyright (C) 1979,1980,1981,1982 John E. Laird
+  
+*
+ That's easy for you to say.
+  
+*
+ You're on the inside of the north border of a wall.
+  
+*
+ There is a fresh grave here.
+ To the east is a wall.
+ You're on the inside of the north border of a wall.
+  
+*
+ Score = 0
+  
+*
+ Up you go, down you come.
+  
+*
+ The wall is too slick to climb up.  You can't get a grip.
+  
+*
+ You have the following:
+ watch
+  
+*
+ The watch is shock resistent too.  It still works.
+  
+*
+ Sorry, that won't wash.  I can only dig holes and fill in holes.
+ You can't get the dirt.
+  
+*
+ Stop mumbling.
+  
+*
+ You watched Superman too many times!!
+  
+*
+ To the east is a wall.
+  
+*
+ You have the following:
+ watch
+  
+*
+ There is a garage to the south.
+ You're on the lawn of the mansion.
+  
+*
+ A famous graduate of CMU CSD
+  
+*
+ I don't know how to enter .
+  
+*
+ The garage is in the way.
+  
+*
+ Ich verstehe nicht.
+  
+*
+ There is a garage to the south.
+ You're on the lawn of the mansion.
+  
+*
+ I don't know how to enter .
+  
+*
+ That's easy for you to say.
+  
+*
+ Score = 0
+  
+*
+ I don't know how to enter .
+  
+*
+ I don't know how to enter .
+  
+*
+ You're on the lawn of the mansion.
+  
+*
+ Ich verstehe nicht.
+  
+*
+ That is not part of a balanced diet.
+  
+*
+ A famous graduate of CMU CSD
+  
+*
+ You're on the lawn of the mansion.
+  
+*
+ Try something else.
+  
+*
+ You're on the lawn of the mansion.
+  
+*
+ There is nothing to cut with.
+  
+*
+ I don't know how to enter .
+  
+*
+ You can't go down from here.
+  
+*
+ The wall is too slick to climb up.  You can't get a grip.
+  
+*
+ Oh yeah!  I'm fed up with you!!
+ Your final score is 0
+ The total possible is 440
+ Hmm... I don't think you tried very hard.
