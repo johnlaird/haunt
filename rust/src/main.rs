@@ -14,7 +14,6 @@ fn usage() {
          \x20 --1982            run the 1982 game exactly: no bug fixes, no easy mode\n\
          \x20 --rules           list the productions and exit\n\
          \x20 --trace           report each production firing on stderr\n\
-         \x20 --solve           play by itself using the built-in solution (gammax)\n\
          \x20 --map             draw a map of the area you are in at every new place\n\
          \x20 --places          report the PLACE element on stderr before each command\n\
          \x20 --ties            warn on stderr when conflict resolution has to break a tie\n\
@@ -31,7 +30,6 @@ fn main() {
     let mut fixes = true;
     let mut places = false;
     let mut map = false;
-    let mut solve = false;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -49,7 +47,6 @@ fn main() {
             "--1982" => fixes = false,
             "--places" => places = true,
             "--map" => map = true,
-            "--solve" => solve = true,
             other => {
                 eprintln!("unknown option {}", other);
                 usage();
@@ -78,36 +75,6 @@ fn main() {
         eng.place_hook = Some(Box::new(|p: String| eprintln!("[place] {}", p)));
     }
 
-    if solve {
-        // play by itself, taking the gammax hint every turn (a test of the guide)
-        use std::cell::RefCell;
-        use std::rc::Rc;
-        let guide = Rc::new(RefCell::new(haunt::hint::Guide::new()));
-        let place = Rc::new(RefCell::new(String::new()));
-        let (g1, g2, p1, p2) = (guide.clone(), guide.clone(), place.clone(), place.clone());
-        eng.out.sink = Some(Box::new(move |b: &[u8]| {
-            let s = String::from_utf8_lossy(b);
-            print!("{}", s);
-            g1.borrow_mut().output(&s);
-        }));
-        eng.place_hook = Some(Box::new(move |p: String| *p1.borrow_mut() = p));
-        let mut turns = 0;
-        eng.input = Box::new(move || {
-            turns += 1;
-            if turns > 400 {
-                return None;
-            }
-            let pl = p2.borrow().clone();
-            let mut g = g2.borrow_mut();
-            let cmd = g.hint(&pl);
-            g.typed(&cmd, &pl);
-            println!("{}", cmd);
-            Some(cmd)
-        });
-        let _ = haunt::play(&mut eng);
-        eng.out.flush();
-        return;
-    }
     let stdin = std::io::stdin();
     eng.input = Box::new(move || {
         let mut line = String::new();

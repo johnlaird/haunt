@@ -5,8 +5,6 @@
 pub mod automap;
 pub mod compile;
 pub mod engine;
-pub mod hint;
-mod solution;
 pub mod printer;
 pub mod reader;
 pub mod rng;

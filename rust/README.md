@@ -222,7 +222,6 @@ OPS4's conflict resolution picks it alone.
 | `recovery/` | the core-image decoder and Rete decompiler (Python), the decompiled production memory, and the initial working memory saved in the image |
 | `src/lib.rs`, `src/main.rs` | the game as a library, and the console program |
 | `src/automap.rs`, `maps/`, `tools/` | the map: run-time code, the offline table, and the script that makes it |
-| `src/hint.rs`, `src/solution.rs` | gammax hints |
 | `src/bin/haunt_map.rs`, `assets/`, `paint/mapback/` | the Haunt-map window, its fonts and pictures, and the composition of the house painting |
 | `tests/` | transcript comparisons with the original |
 | `bin/`, `build-all.sh` | ready-built programs and the script that makes them |
@@ -242,8 +241,7 @@ OPS4's conflict resolution picks it alone.
 `Haunt-map` is a second version, separate from the console game: the same
 game in a window, with a map above the text that draws itself as you
 explore. The game clock and score are at the top right and your commands are
-in red. Typing **gammax** turns on hints: a box at the bottom right says what
-to do next, from a verified solution (`src/hint.rs`, `src/solution.rs`). At
+in red. At
 midnight a ghost moose charges through the map.
 
 * **Areas.** Every place belongs to one of 18 submaps: outside the wall, the

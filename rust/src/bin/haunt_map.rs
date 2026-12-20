@@ -3,7 +3,7 @@
 //! rules, same engine); the window shows its output, sends it your typed
 //! commands, and draws the explored part of the area you are in from what
 //! src/automap.rs has seen in working memory.  The game clock and score are
-//! at the top right, gammax gives the next move, and at midnight the ghost
+//! at the top right, and at midnight the ghost
 //! moose charges through the map.
 #![windows_subsystem = "windows"]
 
@@ -384,17 +384,13 @@ fn start_game(ctx: egui::Context) -> Game {
 
 struct App {
     game: Game,
-    /// transcript: (text, kind) -- kind 0 game, 1 typed by the player, 2 gammax
+    /// transcript: (text, kind) -- kind 0 game, 1 typed by the player
     text: Vec<(String, u8)>,
     place: String,
     map: Option<MapView>,
     clock: String,
     score: i64,
-    guide: haunt::hint::Guide,
-    /// the gammax hint on show (until the next command)
-    hint: Option<String>,
     input: String,
-    hints_on: bool,
     ended: bool,
     t0: Instant,
     history: Vec<String>,
@@ -428,10 +424,7 @@ impl App {
             map: None,
             clock: String::new(),
             score: 0,
-            guide: haunt::hint::Guide::new(),
-            hint: None,
             input: String::new(),
-            hints_on: false,
             ended: false,
             t0: Instant::now(),
             history: Vec::new(),
@@ -535,7 +528,6 @@ impl App {
     }
 
     fn push_out(&mut self, s: String) {
-        self.guide.output(&s);
         self.recent.push_str(&s);
         if self.recent.contains("runs right through you and disappears") {
             let from = if self.recent.contains("out of a wall") { -0.32 } else { 0.0 };
@@ -556,28 +548,11 @@ impl App {
 
     fn send(&mut self) {
         let line = std::mem::take(&mut self.input);
-        if line.trim().eq_ignore_ascii_case("gammax") {
-            self.hints_on = !self.hints_on;
-            self.text.push((format!("{}\n", line.trim()), 2));
-            if self.hints_on {
-                let h = self.guide.hint(&self.place);
-                self.text.push(("  Hints on: the next move will be shown after every turn (gammax again to stop).\n".into(), 2));
-                self.text.push((format!("  Next move:  {}\n", h), 2));
-                self.hint = Some(h);
-            } else {
-                self.text.push(("  Hints off.\n".into(), 2));
-                self.hint = None;
-            }
-            self.text.push(("*".into(), 0));
-            return;
-        }
-        self.guide.typed(&line, &self.place);
         self.text.push((format!("{}\n", line), 1));
         if !line.trim().is_empty() {
             self.history.push(line.clone());
         }
         self.hpos = self.history.len();
-        self.hint = None;
         let _ = self.game.tx.send(line);
     }
 }
@@ -590,17 +565,6 @@ impl eframe::App for App {
                 Msg::Map(v) => self.map = v,
                 Msg::Place(p) => {
                     self.place = p;
-                    if self.hints_on && !self.ended {
-                        let h = self.guide.hint(&self.place);
-                        if let Some((last, 0)) = self.text.last_mut() {
-                            if last.ends_with('*') {
-                                last.pop();
-                            }
-                        }
-                        self.text.push((format!("  Next move:  {}\n", h), 2));
-                        self.text.push(("*".into(), 0));
-                        self.hint = Some(h);
-                    }
                 }
                 Msg::Status(t, sc) => {
                     self.clock = t;
@@ -616,7 +580,6 @@ impl eframe::App for App {
         let bg = Color32::from_rgb(11, 12, 17);
         let ink = Color32::from_rgb(216, 208, 191);
         let typed = Color32::from_rgb(226, 74, 64);
-        let cheat = Color32::from_rgb(96, 214, 120);
         let mono = FontId::monospace(15.0);
 
         egui::CentralPanel::default().frame(egui::Frame::none().fill(bg)).show(ctx, |ui| {
@@ -671,17 +634,6 @@ impl eframe::App for App {
                 painter.rect_filled(bg_r, 6.0, Color32::from_black_alpha(120));
                 painter.text(pos, Align2::RIGHT_TOP, status, f, PARCH);
             }
-            // gammax: the next move, in green, until the next command
-            if let Some(h) = &self.hint {
-                let f = FontId::monospace(18.0);
-                let msg = format!("Next move:  {}", h);
-                let pos = prect.right_bottom() + Vec2::new(-24.0, -18.0);
-                let g = painter.layout_no_wrap(msg.clone(), f.clone(), Color32::WHITE);
-                let bg_r = Rect::from_min_size(pos - Vec2::new(g.size().x + 14.0, g.size().y + 8.0), g.size() + Vec2::new(28.0, 16.0));
-                painter.rect_filled(bg_r, 8.0, Color32::from_black_alpha(170));
-                painter.rect_stroke(bg_r, 8.0, Stroke::new(1.5_f32, Color32::from_rgb(96, 214, 120)));
-                painter.text(pos, Align2::RIGHT_BOTTOM, msg, f, Color32::from_rgb(110, 230, 135));
-            }
             ui.painter().line_segment([Pos2::new(full.left(), full.top() + ph), Pos2::new(full.right(), full.top() + ph)], Stroke::new(1.0_f32, Color32::from_rgb(42, 42, 51)));
 
             // transcript + input line
@@ -696,7 +648,7 @@ impl eframe::App for App {
                     let mut job = LayoutJob::default();
                     job.wrap.max_width = ui.available_width();
                     for (s, is_in) in &self.text {
-                        let color = match is_in { 1 => typed, 2 => cheat, _ => ink };
+                        let color = match is_in { 1 => typed, _ => ink };
                         job.append(s, 0.0, TextFormat { font_id: mono.clone(), color, ..Default::default() });
                     }
                     ui.label(job);
@@ -714,13 +666,10 @@ impl eframe::App for App {
                     self.input.clear();
                     self.game = start_game(ctx.clone());
                     self.text.clear();
-                    self.guide = haunt::hint::Guide::new();
-                    self.hint = None;
                     self.clock.clear();
                     self.score = 0;
                     self.map = None;
                     self.place.clear();
-                    self.hints_on = false;
                     self.ended = false;
                 } else {
                     self.send();
